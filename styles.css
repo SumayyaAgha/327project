@@ -1,0 +1,125 @@
+body{
+    background-color: #F8EEDF;
+    color: #4A2F20;
+}
+img{
+    display: block;
+    margin: 0 auto;
+    width: 150px;
+    height: auto;
+}
+h1{
+    text-align: center;
+    font-family: 'Jost', 'Century Gothic', sans-serif;
+    font-weight: 400;
+    font-size: 2.5rem;
+    letter-spacing: 0.25em;
+    color: #4A2F20;
+}
+.sub-title{
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+.sub-title::before,
+.sub-title::after {
+    content: "";
+    flex: 1;
+    height: 3px;
+    background: #C8773A;
+}
+.sub-title span {
+    font-family: 'Jost', 'Century Gothic', sans-serif;
+    font-weight: 400;
+    font-size: 1rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #4A2F20;
+}
+.login-form,
+.signup-form{
+    max-width: 320px;
+    margin: 30px auto 0;
+}
+.login-form label,
+.signup-form label {
+    display: block;
+    margin-bottom: 3px;
+    font-family: 'Jost', 'Century Gothic', sans-serif;
+    color: #4A2F20;
+}
+.login-form input,
+.signup-form input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 15px;
+    padding: 5px;
+    font-family: inherit;
+}
+.signup-form {
+    max-width: 420px;
+}
+.forgot {
+    display: block;
+    text-align: right;
+    margin-top: -6px;
+    font-family: 'Jost', 'Century Gothic', sans-serif;
+    font-size: 0.9rem;
+    color: #4A2F20;
+    text-decoration: none;
+}
+.forgot:hover {
+    color: #C8773A;
+    text-decoration: underline;
+}
+.form-buttons {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    margin-top: 24px;
+}
+.btn {
+    flex: 1;
+    display: block;
+    box-sizing: border-box;
+    padding: 9px;
+    border-radius: 6px;
+    font-family: 'Jost', 'Century Gothic', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+.btn-primary {
+    background: #C8773A;
+    color: #2A1A12;
+    border: 2px solid #C8773A;
+}
+.btn-secondary {
+    background: transparent;
+    color: #4A2F20;
+    border: 2px solid #4A2F20;
+}
+.btn-primary:hover {
+    background: #4A2F20;
+    border-color: #4A2F20;
+    color: #F8EEDF;
+}
+.btn-secondary:hover {
+    background: #4A2F20;
+    color: #F8EEDF;
+}
+.name-row {
+    display: flex;
+    gap: 12px;
+}
+
+.name-row .field {
+    flex: 1;
+    min-width: 0;
+}

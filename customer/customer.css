@@ -1,0 +1,215 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+.navbar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 10px 40px;
+    border-bottom: 2px solid #C8773A;
+}
+.nav-img {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-family: 'Jost', 'Century Gothic', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #4A2F20;
+    justify-self: start;
+}
+.nav-logout{
+    justify-self: end;
+    padding-top: 4px;
+}
+.nav-logo {
+    width: 60px;
+    margin: 0;
+}
+.nav-links {
+    display: flex;
+    gap: 70px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a,
+.nav-logout {
+    font-family: 'Jost', 'Century Gothic', sans-serif;
+    letter-spacing: 0.1em;
+    font-size: 1.25rem;
+    text-decoration: none;
+    color: #4A2F20;
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+}
+
+.nav-links a:hover,
+.nav-links a.active,
+.nav-logout:hover {
+    color: #C8773A;
+    border-bottom-color: #C8773A;
+}
+.footer {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: start;
+    gap: 30px;
+    padding: 24px 60px;
+    background: #2A1A12;
+    color: #F8EEDF;
+    font-family: 'Jost', 'Century Gothic', sans-serif;
+    margin-top: auto;
+}
+.footer h3 {
+    margin: 0 0 10px;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #D98A47;
+}
+.footer-brand {
+    text-align: left;
+}
+.footer-logo {
+    width: 80px;
+    margin: 0 0 4px;
+}
+.footer-brand span {
+    display: block;
+    font-size: 1rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+}
+.footer-brand p {
+    margin: 4px 0 0;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #D98A47;
+}
+.footer-links a {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.95rem;
+    color: #F8EEDF;
+    text-decoration: none;
+}
+.footer-links a:hover {
+    color: #D98A47;
+}
+.social-icons {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.social-icons a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #F8EEDF;
+    text-decoration: none;
+}
+.social-icons i {
+    width: 24px;
+    text-align: center;
+    font-size: 1.4rem;
+}
+.social-icons a:hover {
+    color: #D98A47;
+}
+.footer-contact p {
+    margin: 0 0 4px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+.footer-bottom {
+    padding: 10px 60px;
+    background: #2A1A12;
+    border-top: 1px solid #5A4030;
+    text-align: center;
+    font-family: 'Jost', 'Century Gothic', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    color: #BFA48A;
+}
+.footer-bottom p {
+    margin: 0;
+}
+.menu {
+    flex: 1;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 40px;
+    box-sizing: border-box;
+}
+
+.category-title {
+    margin: 30px 0 20px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #C8773A;
+    font-family: 'Jost', 'Century Gothic', sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #4A2F20;
+}
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 24px;
+}
+.product-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #FFFBF5;
+    border: 1px solid #E3D3BE;
+    border-radius: 10px;
+    font-family: 'Jost', 'Century Gothic', sans-serif;
+}
+.product-card:hover {
+    box-shadow: 0 6px 16px rgba(74, 47, 32, 0.15);
+}
+.product-card img {
+    width: 100%;
+    height: 200px;
+    margin: 0;
+    object-fit: cover;
+    background: #E3D3BE;
+}
+.product-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 16px;
+}
+.product-info h3 {
+    margin: 0 0 6px;
+    font-weight: 500;
+    font-size: 1.2rem;
+    color: #4A2F20;
+}
+.product-desc {
+    flex: 1;
+    margin: 0 0 12px;
+    font-size: 0.95rem;
+    color: #5A4030;
+}
+.price {
+    margin: 0 0 12px;
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: #9A4F19;
+}
+.add-to-cart {
+    width: 100%;
+}
