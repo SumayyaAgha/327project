@@ -28,6 +28,39 @@
     </nav>
     <main class="menu">
         <h1 class="dashboard-title">Admin Dashboard</h1>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <p class="stat-label">Total products</p>
+                <p class="stat-value">16</p>
+            </div>
+            <div class="stat-card">
+                <p class="stat-label">Number of orders</p>
+                <p class="stat-value">128</p>
+            </div>
+            <div class="stat-card">
+                <p class="stat-label">Total profit</p>
+                <p class="stat-value">$1,840</p>
+            </div>
+            <div class="stat-card">
+                <p class="stat-label">Customers</p>
+                <p class="stat-value">42</p>
+            </div>
+        </div>
+        <div class="charts-grid">
+            <div class="chart-card">
+                <h3>Profit per month</h3>
+                <div class="chart-box"><canvas id="profitChart"></canvas></div>
+            </div>
+            <div class="chart-card">
+                <h3>Orders by status</h3>
+                <div class="chart-box"><canvas id="statusChart"></canvas></div>
+            </div>
+            <div class="chart-card full">
+                <h3>Best-selling products</h3>
+                <div class="chart-box"><canvas id="bestChart"></canvas></div>
+            </div>
+        </div>
     </main>
     <footer class="footer">
         <div class="footer-img">
@@ -37,9 +70,10 @@
         </div>
         <div class="footer-links">
             <h3>Links</h3>
-            <a href="customer.php">Home</a>
+            <a href="admin.php">Home</a>
             <a href="orders.php">Orders</a>
-            <a href="cart.php">Cart</a>
+            <a href="delivery.php">Delivery</a>
+            <a href="users.php">Users</a>
             <a href="https://mail.google.com/mail/?view=cm&to=shop@beantheory.com">Contact Us</a>
         </div>
         <div class="footer-social">
@@ -58,5 +92,53 @@
     <div class="footer-bottom">
             <p>&copy; 2026 Bean Theory. All rights reserved.</p>
     </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.js"></script>
+<script>
+    new Chart(document.getElementById('profitChart'), {
+        type: 'line',
+        data: {
+            labels: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+            datasets: [{
+                label: 'Profit ($)',
+                data: [210, 280, 340, 300, 410, 300],
+                borderColor: '#C8773A',
+                backgroundColor: 'rgba(200, 119, 58, 0.15)',
+                fill: true,
+                tension: 0.3
+            }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+    });
+
+    new Chart(document.getElementById('statusChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Pending', 'Accepted', 'Shipped', 'Delivered'],
+            datasets: [{
+                data: [12, 18, 9, 89],
+                backgroundColor: ['#D9A441', '#5B86B0', '#8A6BB0', '#5E9A55']
+            }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+    });
+
+    new Chart(document.getElementById('bestChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Latte', 'Americano', 'Iced Mocha', 'Matcha Latte', 'Mango Smoothie'],
+            datasets: [{
+                label: 'Units sold',
+                data: [64, 52, 47, 39, 31],
+                backgroundColor: '#C8773A'
+            }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } }
+        }
+    });
+</script>
 </body>
 </html>
