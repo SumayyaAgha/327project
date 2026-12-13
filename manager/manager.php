@@ -1,7 +1,7 @@
 <!DOCTYPE HTML>
 <html>
     <head>
-        <title>Manager</title>
+        <title>Manager Dashboard</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,6 +26,7 @@
         <a href="#" class="nav-logout">Log out</a>
     </nav>
      <main class="menu">
+        <h1 class="dashboard-title">Manager Dashboard</h1>
         <div class="category-header">
             <h2 class="category-title">Coffee</h2>
             <a href="add.php" class="btn btn-primary add-product-btn">Add product</a>
