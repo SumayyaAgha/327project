@@ -242,3 +242,48 @@ body {
     flex: 1;
     width: auto;
 }
+.table-wrap {
+    overflow-x: auto;
+}
+
+.orders-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #FFFBF5;
+    border: 1px solid #E3D3BE;
+    font-family: 'Jost', 'Century Gothic', sans-serif;
+    color: #4A2F20;
+}
+
+.orders-table th {
+    padding: 14px 16px;
+    background: #4A2F20;
+    color: #F8EEDF;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.orders-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #E3D3BE;
+}
+
+.orders-table tbody tr:hover {
+    background: #F8EEDF;
+}
+
+.status {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.status.pending   { background: #F6E0B8; color: #8A5A12; }
+.status.accepted  { background: #D9E6F2; color: #2F4F6B; }
+.status.shipped   { background: #E5DAF0; color: #5A3F7A; }
+.status.delivered { background: #D8EAD3; color: #2F5A2B; }
+.status.rejected  { background: #F2D5D0; color: #8A2F22; }

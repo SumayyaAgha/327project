@@ -1,3 +1,7 @@
+<?php
+include "../connect.php";
+include "../session.php";
+?>
 <!DOCTYPE HTML>
 <html>
     <head>
