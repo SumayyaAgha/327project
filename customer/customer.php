@@ -35,7 +35,10 @@
                     <p class="price">$3.50</p>
                     <form method="POST" action="cart.php">
                         <input type="hidden" name="product_id" value="1">
-                        <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
+                        <div class="add-row">
+                            <input type="number" name="quantity" value="1" min="1" max="20" class="qty-input">
+                            <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
+                        </div>
                     </form>
                 </div>
             </div>
@@ -47,7 +50,10 @@
                     <p class="price">$4.50</p>
                     <form method="POST" action="cart.php">
                         <input type="hidden" name="product_id" value="2">
-                        <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
+                        <div class="add-row">
+                            <input type="number" name="quantity" value="1" min="1" max="20" class="qty-input">
+                            <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
+                        </div>
                     </form>
                 </div>
             </div>
@@ -59,7 +65,10 @@
                     <p class="price">$5.00</p>
                     <form method="POST" action="cart.php">
                         <input type="hidden" name="product_id" value="3">
-                        <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
+                        <div class="add-row">
+                            <input type="number" name="quantity" value="1" min="1" max="20" class="qty-input">
+                            <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
+                        </div>
                     </form>
                 </div>
             </div>
@@ -71,7 +80,10 @@
                     <p class="price">$5.50</p>
                     <form method="POST" action="cart.php">
                         <input type="hidden" name="product_id" value="4">
-                        <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
+                        <div class="add-row">
+                            <input type="number" name="quantity" value="1" min="1" max="20" class="qty-input">
+                            <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
+                        </div>
                     </form>
                 </div>
             </div>
@@ -86,7 +98,10 @@
                     <p class="price">$3.00</p>
                     <form method="POST" action="cart.php">
                         <input type="hidden" name="product_id" value="5">
-                        <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
+                        <div class="add-row">
+                            <input type="number" name="quantity" value="1" min="1" max="20" class="qty-input">
+                            <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
+                        </div>
                     </form>
                 </div>
             </div>
@@ -98,7 +113,10 @@
                     <p class="price">$3.50</p>
                     <form method="POST" action="cart.php">
                         <input type="hidden" name="product_id" value="6">
-                        <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
+                        <div class="add-row">
+                            <input type="number" name="quantity" value="1" min="1" max="20" class="qty-input">
+                            <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
+                        </div>
                     </form>
                 </div>
             </div>
@@ -110,7 +128,10 @@
                     <p class="price">$4.00</p>
                     <form method="POST" action="cart.php">
                         <input type="hidden" name="product_id" value="7">
-                        <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
+                        <div class="add-row">
+                            <input type="number" name="quantity" value="1" min="1" max="20" class="qty-input">
+                            <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
+                        </div>
                     </form>
                 </div>
             </div>
@@ -122,7 +143,10 @@
                     <p class="price">$4.50</p>
                     <form method="POST" action="cart.php">
                         <input type="hidden" name="product_id" value="8">
-                        <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
+                        <div class="add-row">
+                            <input type="number" name="quantity" value="1" min="1" max="20" class="qty-input">
+                            <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
+                        </div>
                     </form>
                 </div>
             </div>
@@ -137,7 +161,10 @@
                     <p class="price">$6.00</p>
                     <form method="POST" action="cart.php">
                         <input type="hidden" name="product_id" value="9">
-                        <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
+                        <div class="add-row">
+                            <input type="number" name="quantity" value="1" min="1" max="20" class="qty-input">
+                            <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
+                        </div>
                     </form>
                 </div>
             </div>
@@ -149,7 +176,10 @@
                     <p class="price">$4.00</p>
                     <form method="POST" action="cart.php">
                         <input type="hidden" name="product_id" value="10">
-                        <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
+                        <div class="add-row">
+                            <input type="number" name="quantity" value="1" min="1" max="20" class="qty-input">
+                            <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
+                        </div>
                     </form>
                 </div>
             </div>
@@ -161,7 +191,10 @@
                     <p class="price">$2.50</p>
                     <form method="POST" action="cart.php">
                         <input type="hidden" name="product_id" value="11">
-                        <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
+                        <div class="add-row">
+                            <input type="number" name="quantity" value="1" min="1" max="20" class="qty-input">
+                            <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
+                        </div>
                     </form>
                 </div>
             </div>
@@ -173,7 +206,10 @@
                     <p class="price">$3.50</p>
                     <form method="POST" action="cart.php">
                         <input type="hidden" name="product_id" value="12">
-                        <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
+                        <div class="add-row">
+                            <input type="number" name="quantity" value="1" min="1" max="20" class="qty-input">
+                            <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
+                        </div>
                     </form>
                 </div>
             </div>
@@ -188,7 +224,10 @@
                     <p class="price">$5.50</p>
                     <form method="POST" action="cart.php">
                         <input type="hidden" name="product_id" value="13">
-                        <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
+                        <div class="add-row">
+                            <input type="number" name="quantity" value="1" min="1" max="20" class="qty-input">
+                            <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
+                        </div>
                     </form>
                 </div>
             </div>
@@ -200,7 +239,10 @@
                     <p class="price">$6.00</p>
                     <form method="POST" action="cart.php">
                         <input type="hidden" name="product_id" value="14">
-                        <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
+                        <div class="add-row">
+                            <input type="number" name="quantity" value="1" min="1" max="20" class="qty-input">
+                            <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
+                        </div>
                     </form>
                 </div>
             </div>
@@ -212,7 +254,10 @@
                     <p class="price">$5.00</p>
                     <form method="POST" action="cart.php">
                         <input type="hidden" name="product_id" value="15">
-                        <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
+                        <div class="add-row">
+                            <input type="number" name="quantity" value="1" min="1" max="20" class="qty-input">
+                            <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
+                        </div>
                     </form>
                 </div>
             </div>
@@ -224,7 +269,10 @@
                     <p class="price">$6.50</p>
                     <form method="POST" action="cart.php">
                         <input type="hidden" name="product_id" value="16">
-                        <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
+                        <div class="add-row">
+                            <input type="number" name="quantity" value="1" min="1" max="20" class="qty-input">
+                            <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
+                        </div>
                     </form>
                 </div>
             </div>
