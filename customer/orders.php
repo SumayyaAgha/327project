@@ -22,7 +22,7 @@
             <li><a href="orders.php" class="active">Orders</a></li>
             <li><a href="cart.php">Cart</a></li>
         </ul>
-        <a href="#" class="nav-logout">Log out</a>
+        <a href="../logout.php" class="nav-logout">Log out</a>
     </nav>
 
     <footer class="footer">

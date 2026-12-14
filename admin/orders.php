@@ -24,7 +24,7 @@
             <li><a href="delivery.php">Delivery</a></li>
             <li><a href="users.php" >Users</a></li>
         </ul>
-        <a href="#" class="nav-logout">Log out</a>
+        <a href="../logout.php" class="nav-logout">Log out</a>
     </nav>
 
     <footer class="footer">

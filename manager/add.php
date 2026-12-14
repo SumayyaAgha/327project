@@ -23,7 +23,7 @@
             <li><a href="orders.php">Orders</a></li>
             <li><a href="delivery.php">Delivery</a></li>
         </ul>
-        <a href="#" class="nav-logout">Log out</a>
+        <a href="../logout.php" class="nav-logout">Log out</a>
     </nav>
     <main class="menu">
         <h2 class="category-title">Add product</h2>
