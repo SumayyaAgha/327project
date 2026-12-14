@@ -5,41 +5,36 @@ if(isset($_POST["submit"])){
     $form_email = $_POST["email"];
     $form_pass = $_POST["password"];
     $sql = "SELECT * FROM users Where email = '$form_email' ";
-    if($result = mysqli_query($conn, $sql)){
-        if($result != Null){
-            $user = mysqli_fetch_assoc($result);
-            if(password_verify($form_pass, $user["password"] )){
-                session_start();
-                $_SESSION["user_id"] = $user["user_id"];
-                $_SESSION["first_name"] = $user["first_name"];
-                $_SESSION["last_name"] = $user["last_name"];
-                $_SESSION["email"] = $user["email"];
-                $_SESSION["role"] = $user["role"];
-                $_SESSION["loggedin"] = true;
+    $result = mysqli_query($conn, $sql);
+    if(mysqli_num_rows($result) == 1){
+        $user = mysqli_fetch_assoc($result);
+        if(password_verify($form_pass, $user["password"] )){
+            session_start();
+            $_SESSION["user_id"] = $user["user_id"];
+            $_SESSION["first_name"] = $user["first_name"];
+            $_SESSION["last_name"] = $user["last_name"];
+            $_SESSION["email"] = $user["email"];
+            $_SESSION["role"] = $user["role"];
+            $_SESSION["loggedin"] = true;
 
-                if($user["role"] == "admin"){
-                    header("Location: admin/admin.php");
-                }
-                elseif($user["role"] == "manager"){
-                    header("Location: manager/manager.php");
-                }
-                else{
-                    header("Location: customer/customer.php");
-                }
-                exit();
+            if($user["role"] == "admin"){
+                 header("Location: admin/admin.php");
+            }
+            elseif($user["role"] == "manager"){
+                header("Location: manager/manager.php");
             }
             else{
-                $msg = "Password is incorrect.";
+                header("Location: customer/customer.php");
             }
+            exit();
         }
         else{
-            $msg = "User not found.";
+                $msg = "Password is incorrect.";
         }
-    }
+        }
     else{
-        $msg = "SQL failuer.";
+        $msg = "User not found.";
     }
-
 }
 ?>
 <!DOCTYPE HTML>
@@ -71,7 +66,7 @@ if(isset($_POST["submit"])){
     </div>
     </form>
     <?php if(isset($msg)): ?>
-        <p><?php echo $msg; ?> </p>
+        <p style="color: red"><?php echo $msg; ?> </p>
     <?php endif; ?>
 </body>
 </html>
