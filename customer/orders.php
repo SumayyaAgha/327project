@@ -3,6 +3,20 @@ include "../connect.php";
 include "../session.php";
 
 $user_id = $_SESSION["user_id"];
+function getItems($conn, $oid){
+    $rows = [];
+    $sql = "SELECT order_line.quantity, products.title
+            From order_line
+            JOIN products ON products.pid = order_line.pid
+            WHERE order_line.oid = '$oid' ";
+    $results = mysqli_query($conn, $sql);
+    if(mysqli_num_rows($results) >= 1){
+        while($row = mysqli_fetch_assoc($results)){
+            $rows[] = $row;
+        }
+    }
+    return $rows;
+}
 function getOrders($conn, $user_id){
     $rows = [];
     $sql ="SELECT * FROM orders where user_id = '$user_id' ";
@@ -16,7 +30,6 @@ function getOrders($conn, $user_id){
     return $rows;
 }
 $orders  = getOrders($conn, $user_id);
-
 ?>
 <!DOCTYPE HTML>
 <html>
@@ -51,7 +64,7 @@ $orders  = getOrders($conn, $user_id);
                 <thead>
                     <tr>
                         <th>Order ID</th>
-                        <th>User ID</th>
+                        <th>Items</th>
                         <th>Date ordered</th>
                         <th>Total price</th>
                         <th>Status</th>
@@ -61,7 +74,10 @@ $orders  = getOrders($conn, $user_id);
                     <?php foreach($orders as $order): ?>
                     <tr>
                         <td><?php echo $order["oid"]; ?></td>
-                        <td><?php echo $order["user_id"]; ?></td>
+                        <td><?php $items = getItems($conn, $order["oid"]);
+                                  foreach($items as $item){
+                                    echo $item["quantity"] ."x". $item["title"] . "<br>";
+                                   }?></td>
                         <td><?php echo $order["order_date"]; ?></td>
                         <td><?php echo $order["total_price"]; ?></td>
                         <td><span class="status <?php echo $order["status"]; ?>"><?php echo $order["status"]; ?></span> </td>
