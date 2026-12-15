@@ -1,3 +1,19 @@
+<?php
+include "../connect.php";
+include "../session.php";
+
+$user_id = $_SESSION["user_id"];
+function getCartId($conn, $user_id){
+    $sql = "SELECT cart_id FROM cart Where user_id = '$user_id' ";
+    $result = mysqli_query($conn, $sql);
+    if(mysqli_num_rows($result) == 1){
+        $row = mysqli_fetch_assoc($result);
+        return $row["cart_id"];
+    }
+    mysqli_query($conn, "INSERT INTO cart(user_id)  VALUES ('$user_id')"
+    return mysqli_insert_id($conn);
+}
+?>
 <!DOCTYPE HTML>
 <html>
     <head>
