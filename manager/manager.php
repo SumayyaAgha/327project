@@ -41,9 +41,9 @@
                     <div class="card-actions">
                         <form method="POST" action="manager.php">
                             <input type="hidden" name="product_id" value="1">
-                            <button type="submit" formaction="update-product.php" name="update" class="btn btn-primary">Update</button>
-                            <button type="submit" name="delete" class="btn btn-delete">Delete</button>
+                            <button type="submit" formaction="update.php" name="update" class="btn btn-primary">Update</button>
                         </form>
+                        <a href="delete.php?id=<?php echo $row["pid"]; ?>" class="btn btn-delete">Delete</a>
                    </div>
                 </div>
             </div>
@@ -56,9 +56,9 @@
                     <div class="card-actions">
                         <form method="POST" action="manager.php">
                             <input type="hidden" name="product_id" value="2">
-                            <button type="submit" formaction="update-product.php" name="update" class="btn btn-primary">Update</button>
-                            <button type="submit" name="delete" class="btn btn-delete">Delete</button>
+                            <button type="submit" formaction="update.php" name="update" class="btn btn-primary">Update</button>
                         </form>
+                        <a href="delete.php?id=<?php echo $row["pid"]; ?>" class="btn btn-delete">Delete</a>
                    </div>
                 </div>
             </div>
@@ -71,9 +71,9 @@
                     <div class="card-actions">
                         <form method="POST" action="manager.php">
                             <input type="hidden" name="product_id" value="3">
-                            <button type="submit" formaction="update-product.php" name="update" class="btn btn-primary">Update</button>
-                            <button type="submit" name="delete" class="btn btn-delete">Delete</button>
+                            <button type="submit" formaction="update.php" name="update" class="btn btn-primary">Update</button>
                         </form>
+                        <a href="delete.php?id=<?php echo $row["pid"]; ?>" class="btn btn-delete">Delete</a>
                    </div>
                 </div>
             </div>
@@ -86,9 +86,9 @@
                     <div class="card-actions">
                         <form method="POST" action="manager.php">
                             <input type="hidden" name="product_id" value="4">
-                            <button type="submit" formaction="update-product.php" name="update" class="btn btn-primary">Update</button>
-                            <button type="submit" name="delete" class="btn btn-delete">Delete</button>
+                            <button type="submit" formaction="update.php" name="update" class="btn btn-primary">Update</button>
                         </form>
+                        <a href="delete.php?id=<?php echo $row["pid"]; ?>" class="btn btn-delete">Delete</a>
                    </div>
                 </div>
             </div>
@@ -104,9 +104,9 @@
                     <div class="card-actions">
                         <form method="POST" action="manager.php">
                             <input type="hidden" name="product_id" value="5">
-                            <button type="submit" formaction="update-product.php" name="update" class="btn btn-primary">Update</button>
-                            <button type="submit" name="delete" class="btn btn-delete">Delete</button>
+                            <button type="submit" formaction="update.php" name="update" class="btn btn-primary">Update</button>
                         </form>
+                        <a href="delete.php?id=<?php echo $row["pid"]; ?>" class="btn btn-delete">Delete</a>
                    </div>
                 </div>
             </div>
@@ -119,9 +119,9 @@
                     <div class="card-actions">
                         <form method="POST" action="manager.php">
                             <input type="hidden" name="product_id" value="6">
-                            <button type="submit" formaction="update-product.php" name="update" class="btn btn-primary">Update</button>
-                            <button type="submit" name="delete" class="btn btn-delete">Delete</button>
+                            <button type="submit" formaction="update.php" name="update" class="btn btn-primary">Update</button>
                         </form>
+                        <a href="delete.php?id=<?php echo $row["pid"]; ?>" class="btn btn-delete">Delete</a>
                    </div>
                 </div>
             </div>
@@ -134,9 +134,9 @@
                     <div class="card-actions">
                         <form method="POST" action="manager.php">
                             <input type="hidden" name="product_id" value="7">
-                            <button type="submit" formaction="update-product.php" name="update" class="btn btn-primary">Update</button>
-                            <button type="submit" name="delete" class="btn btn-delete">Delete</button>
+                            <button type="submit" formaction="update.php" name="update" class="btn btn-primary">Update</button>
                         </form>
+                        <a href="delete.php?id=<?php echo $row["pid"]; ?>" class="btn btn-delete">Delete</a>
                    </div>
                 </div>
             </div>
@@ -149,9 +149,9 @@
                     <div class="card-actions">
                         <form method="POST" action="manager.php">
                             <input type="hidden" name="product_id" value="8">
-                            <button type="submit" formaction="update-product.php" name="update" class="btn btn-primary">Update</button>
-                            <button type="submit" name="delete" class="btn btn-delete">Delete</button>
+                            <button type="submit" formaction="update.php" name="update" class="btn btn-primary">Update</button>
                         </form>
+                        <a href="delete.php?id=<?php echo $row["pid"]; ?>" class="btn btn-delete">Delete</a>
                    </div>
                 </div>
             </div>
@@ -167,9 +167,9 @@
                     <div class="card-actions">
                         <form method="POST" action="manager.php">
                             <input type="hidden" name="product_id" value="9">
-                            <button type="submit" formaction="update-product.php" name="update" class="btn btn-primary">Update</button>
-                            <button type="submit" name="delete" class="btn btn-delete">Delete</button>
+                            <button type="submit" formaction="update.php" name="update" class="btn btn-primary">Update</button>
                         </form>
+                        <a href="delete.php?id=<?php echo $row["pid"]; ?>" class="btn btn-delete">Delete</a>
                    </div>
                 </div>
             </div>
@@ -182,9 +182,9 @@
                     <div class="card-actions">
                         <form method="POST" action="manager.php">
                             <input type="hidden" name="product_id" value="10">
-                            <button type="submit" formaction="update-product.php" name="update" class="btn btn-primary">Update</button>
-                            <button type="submit" name="delete" class="btn btn-delete">Delete</button>
+                            <button type="submit" formaction="update.php" name="update" class="btn btn-primary">Update</button>
                         </form>
+                        <a href="delete.php?id=<?php echo $row["pid"]; ?>" class="btn btn-delete">Delete</a>
                    </div>
                 </div>
             </div>
@@ -197,9 +197,9 @@
                     <div class="card-actions">
                         <form method="POST" action="manager.php">
                             <input type="hidden" name="product_id" value="11">
-                            <button type="submit" formaction="update-product.php" name="update" class="btn btn-primary">Update</button>
-                            <button type="submit" name="delete" class="btn btn-delete">Delete</button>
+                            <button type="submit" formaction="update.php" name="update" class="btn btn-primary">Update</button>
                         </form>
+                        <a href="delete.php?id=<?php echo $row["pid"]; ?>" class="btn btn-delete">Delete</a>
                    </div>
                 </div>
             </div>
@@ -212,9 +212,9 @@
                     <div class="card-actions">
                         <form method="POST" action="manager.php">
                             <input type="hidden" name="product_id" value="12">
-                            <button type="submit" formaction="update-product.php" name="update" class="btn btn-primary">Update</button>
-                            <button type="submit" name="delete" class="btn btn-delete">Delete</button>
+                            <button type="submit" formaction="update.php" name="update" class="btn btn-primary">Update</button>
                         </form>
+                        <a href="delete.php?id=<?php echo $row["pid"]; ?>" class="btn btn-delete">Delete</a>
                    </div>
                 </div>
             </div>
@@ -230,9 +230,9 @@
                     <div class="card-actions">
                         <form method="POST" action="manager.php">
                             <input type="hidden" name="product_id" value="13">
-                            <button type="submit" formaction="update-product.php" name="update" class="btn btn-primary">Update</button>
-                            <button type="submit" name="delete" class="btn btn-delete">Delete</button>
+                            <button type="submit" formaction="update.php" name="update" class="btn btn-primary">Update</button>
                         </form>
+                        <a href="delete.php?id=<?php echo $row["pid"]; ?>" class="btn btn-delete">Delete</a>
                    </div>
                 </div>
             </div>
@@ -245,9 +245,9 @@
                     <div class="card-actions">
                         <form method="POST" action="manager.php">
                             <input type="hidden" name="product_id" value="14">
-                            <button type="submit" formaction="update-product.php" name="update" class="btn btn-primary">Update</button>
-                            <button type="submit" name="delete" class="btn btn-delete">Delete</button>
+                            <button type="submit" formaction="update.php" name="update" class="btn btn-primary">Update</button>
                         </form>
+                        <a href="delete.php?id=<?php echo $row["pid"]; ?>" class="btn btn-delete">Delete</a>
                    </div>
                 </div>
             </div>
@@ -260,9 +260,9 @@
                     <div class="card-actions">
                         <form method="POST" action="manager.php">
                             <input type="hidden" name="product_id" value="15">
-                            <button type="submit" formaction="update-product.php" name="update" class="btn btn-primary">Update</button>
-                            <button type="submit" name="delete" class="btn btn-delete">Delete</button>
+                            <button type="submit" formaction="update.php" name="update" class="btn btn-primary">Update</button>
                         </form>
+                        <a href="delete.php?id=<?php echo $row["pid"]; ?>" class="btn btn-delete">Delete</a>
                    </div>
                 </div>
             </div>
@@ -275,9 +275,9 @@
                     <div class="card-actions">
                         <form method="POST" action="manager.php">
                             <input type="hidden" name="product_id" value="16">
-                            <button type="submit" formaction="update-product.php" name="update" class="btn btn-primary">Update</button>
-                            <button type="submit" name="delete" class="btn btn-delete">Delete</button>
+                            <button type="submit" formaction="update.php" name="update" class="btn btn-primary">Update</button>
                         </form>
+                        <a href="delete.php?id=<?php echo $row["pid"]; ?>" class="btn btn-delete">Delete</a>
                    </div>
                 </div>
             </div>

@@ -1,3 +1,37 @@
+<?php
+include "../connect.php";
+include "../session.php";
+
+if (!isset($_SESSION["role"]) || $_SESSION["role"] != "manager") {
+    header("Location: ../login.php");
+    exit();
+}
+
+$msg = "";
+
+if (isset($_POST["add_product"])) {
+    $title = $_POST["product_name"];
+    $category = $_POST["category"];
+    $description = $_POST["description"];
+    $price = (float)$_POST["price"];
+
+    $image_name = basename($_FILES["image"]["name"]);
+    $target_path = "../images/" . $image_name;
+
+    if (!empty($image_name) && move_uploaded_file($_FILES["image"]["tmp_name"], $target_path)) {
+        $sql = "INSERT INTO products (title, category, description, price, image)
+                VALUES ('$title', '$category', '$description', $price, '$image_name')";
+        if (mysqli_query($conn, $sql)) {
+            header("Location: manager.php");
+            exit();
+        } else {
+            $msg = "Failed to add product to database.";
+        }
+    } else {
+        $msg = "Failed to upload product image.";
+    }
+}
+?>
 <!DOCTYPE HTML>
 <html>
     <head>

@@ -61,3 +61,27 @@
     border: 1px solid #C9B79F;
     border-radius: 4px;
 }
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 24px 0;
+    background: #FFFBF5;
+    border: 1px solid #E3D3BE;
+    font-family: 'Jost', 'Century Gothic', sans-serif;
+}
+.admin-table th,
+.admin-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #E3D3BE;
+    text-align: left;
+    color: #4A2F20;
+}
+.admin-table th {
+    background: #EFE4D6;
+    font-weight: 500;
+}
+.inline-form {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+}

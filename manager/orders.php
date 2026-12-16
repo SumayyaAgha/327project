@@ -1,3 +1,56 @@
+<?php
+include "../connect.php";
+include "../session.php";
+
+if (!isset($_SESSION["role"]) || $_SESSION["role"] != "manager") {
+    header("Location: ../login.php");
+    exit();
+}
+
+$msg = "";
+if (isset($_POST["decision"])) {
+    $oid = (int)$_POST["oid"];
+    $decision = $_POST["decision"];
+
+    if ($decision == "accept") {
+        $sql = "UPDATE orders SET status = 'accepted' WHERE oid = $oid";
+        if (mysqli_query($conn, $sql)) {
+            header("Location: orders.php");
+            exit();
+        } else {
+            $msg = "Failed to accept order.";
+        }
+    } elseif ($decision == "reject") {
+        $sql= "UPDATE orders SET status = 'rejected' WHERE oid = $oid";
+        if (mysqli_query($conn, $sql)) {
+            header("Location: orders.php");
+            exit();
+        } else {
+            $msg = "Failed to reject order.";
+        }
+    }
+}
+if (isset($_POST["update_status"])) {
+    $oid = (int)$_POST["oid"];
+    $new_status = $_POST["new_status"];
+    $allowed_statuses = array("accepted", "shipped", "delivered");
+
+    if (in_array($new_status, $allowed_statuses)) {
+        $sql= "UPDATE orders SET status = '$new_status' WHERE oid = $oid";
+        if (mysqli_query($conn, $sql)) {
+            header("Location: orders.php");
+            exit();
+        } else {
+            $msg = "Failed to update order status.";
+        }
+    }
+}
+$sql = "SELECT o.oid, o.user_id, o.total_price, o.status, o.order_date,u.first_name, u.last_name, u.email, u.address
+               FROM orders o
+               JOIN users u ON o.user_id = u.user_id
+               ORDER BY o.oid DESC";
+$res_orders = mysqli_query($conn, $sql);
+?>
 <!DOCTYPE HTML>
 <html>
     <head>
@@ -26,7 +79,77 @@
         <a href="../logout.php" class="nav-logout">Log out</a>
     </nav>
     <main class="menu">
-        <h2 class="category-title">Orders</h2>
+        <h1 class="dashboard-title">Manage Orders</h1>
+
+        <?php if (!empty($msg)): ?>
+            <p><?php echo $msg; ?></p>
+        <?php endif; ?>
+
+        <?php if ($res_orders && mysqli_num_rows($res_orders) > 0): ?>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Address</th>
+                        <th>Items</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php while ($order = mysqli_fetch_assoc($res_orders)): ?>
+                        <?php
+                            $oid = (int)$order["oid"];
+                            $sql_items = "SELECT p.title, ol.quantity
+                                          FROM order_line ol
+                                          JOIN products p ON ol.pid = p.pid
+                                          WHERE ol.oid = $oid";
+                            $res_items = mysqli_query($conn, $sql_items);
+                            $items_list = array();
+                            if ($res_items) {
+                                while ($item = mysqli_fetch_assoc($res_items)) {
+                                    $items_list[] = $item["title"] . " (x" . $item["quantity"] . ")";
+                                }
+                            }
+                            $items_text = (count($items_list) > 0) ? implode(", ", $items_list) : "No items";
+                        ?>
+                        <tr>
+                            <td>#<?php echo $oid; ?></td>
+                            <td><?php echo $order["first_name"] . " " . $order["last_name"]; ?></td>
+                            <td><?php echo $order["address"]; ?></td>
+                            <td><?php echo $items_text; ?></td>
+                            <td>$<?php echo number_format((float)$order["total_price"], 2); ?></td>
+                            <td><?php echo ucfirst($order["status"]); ?></td>
+                            <td>
+                                <?php if ($order["status"] == "pending"): ?>
+                                    <form method="POST" action="orders.php" class="inline-form">
+                                        <input type="hidden" name="oid" value="<?php echo $oid; ?>">
+                                        <button type="submit" name="decision" value="accept">Accept</button>
+                                        <button type="submit" name="decision" value="reject">Reject</button>
+                                    </form>
+                                <?php elseif ($order["status"] == "accepted" || $order["status"] == "shipped" || $order["status"] == "delivered"): ?>
+                                    <form method="POST" action="orders.php" class="inline-form">
+                                        <input type="hidden" name="oid" value="<?php echo $oid; ?>">
+                                        <select name="new_status">
+                                            <option value="accepted" <?php if ($order["status"] == "accepted") echo "selected"; ?>>Accepted</option>
+                                            <option value="shipped" <?php if ($order["status"] == "shipped") echo "selected"; ?>>Shipped</option>
+                                            <option value="delivered" <?php if ($order["status"] == "delivered") echo "selected"; ?>>Delivered</option>
+                                        </select>
+                                        <button type="submit" name="update_status">Save</button>
+                                    </form>
+                                <?php else: ?>
+                                    <span>Rejected</span>
+                                <?php endif; ?>
+                            </td>
+                        </tr>
+                    <?php endwhile; ?>
+                </tbody>
+            </table>
+        <?php else: ?>
+            <p>No orders found yet.</p>
+        <?php endif; ?>
     </main>
     <footer class="footer">
         <div class="footer-img">
