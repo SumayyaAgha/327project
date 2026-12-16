@@ -72,7 +72,7 @@ if (isset($_POST["confirm"])){
         mysqli_query($conn, $sql);
         $oid = mysqli_insert_id($conn);
         foreach($items as $item){
-            $pid = $items["pid"];
+            $pid = $item["pid"];
             $quantity = $item["quantity"];
             $sql = "INSERT INTO order_line(oid, pid, quantity)
                     VALUES ('$oid', '$pid', '$quantity')";
