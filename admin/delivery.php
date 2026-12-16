@@ -1,3 +1,19 @@
+<?php
+include "../connect.php";
+include "../session.php";
+
+if (!isset($_SESSION["role"]) || $_SESSION["role"] != "admin") {
+    header("Location: ../login.php");
+    exit();
+}
+
+$sql= "SELECT o.oid, o.total_price, o.status, o.order_date, u.first_name, u.last_name, u.email, u.address
+                  FROM orders o
+                  JOIN users u ON o.user_id = u.user_id
+                  WHERE o.status = 'delivered'
+                  ORDER BY o.oid DESC";
+$res_delivered = mysqli_query($conn, $sql);
+?>
 <!DOCTYPE HTML>
 <html>
     <head>
@@ -26,7 +42,53 @@
         </ul>
         <a href="../logout.php" class="nav-logout">Log out</a>
     </nav>
+    <main class="menu">
+        <h1 class="dashboard-title">Delivered Orders</h1>
 
+        <?php if ($res_delivered && mysqli_num_rows($res_delivered) > 0): ?>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer</th>
+                        <th>Delivery Address</th>
+                        <th>Items</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php while ($row = mysqli_fetch_assoc($res_delivered)): ?>
+                        <?php
+                            $oid = (int)$row["oid"];
+                            $sql_items = "SELECT p.title, ol.quantity
+                                          FROM order_line ol
+                                          JOIN products p ON ol.pid = p.pid
+                                          WHERE ol.oid = $oid";
+                            $res_items = mysqli_query($conn, $sql_items);
+                            $items_list = array();
+                            if ($res_items) {
+                                while ($item = mysqli_fetch_assoc($res_items)) {
+                                    $items_list[] = $item["title"] . " (x" . $item["quantity"] . ")";
+                                }
+                            }
+                            $items_text = (count($items_list) > 0) ? implode(", ", $items_list) : "No items";
+                        ?>
+                        <tr>
+                            <td>#<?php echo $oid; ?></td>
+                            <td><?php echo $row["first_name"] . " " . $row["last_name"]; ?></td>
+                            <td><?php echo $row["address"]; ?></td>
+                            <td><?php echo $items_text; ?></td>
+                            <td>$<?php echo number_format((float)$row["total_price"], 2); ?></td>
+                            <td><?php echo ucfirst($row["status"]); ?></td>
+                        </tr>
+                    <?php endwhile; ?>
+                </tbody>
+            </table>
+        <?php else: ?>
+            <p>No delivered orders yet.</p>
+        <?php endif; ?>
+    </main>
     <footer class="footer">
         <div class="footer-img">
             <img src="../images/bean_logo_light.png" class="footer-logo">

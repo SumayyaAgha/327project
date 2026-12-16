@@ -1,3 +1,53 @@
+<?php
+include "../connect.php";
+include "../session.php";
+if (!isset($_SESSION["role"]) || $_SESSION["role"] != "admin") {
+    header("Location: ../login.php");
+    exit();
+}
+$msg = "";
+if (isset($_POST["update_role"])) {
+    $uid = $_POST["user_id"];
+    $role = $_POST["role"];
+    $allowed_roles = array("customer", "manager", "admin");
+
+    if (in_array($role, $allowed_roles)) {
+        $sql = "UPDATE users SET role = '$role' WHERE user_id = $uid";
+        if (mysqli_query($conn, $sql)) {
+            header("Location: users.php");
+            exit();
+        } else {
+            $msg = "Failed to update user role.";
+        }
+    } else {
+        $msg = "Invalid role selected.";
+    }
+}
+if (isset($_POST["delete_user"])) {
+    $uid = $_POST["user_id"];
+    $current_admin_id = isset($_SESSION["user_id"]) ? $_SESSION["user_id"] : 0;
+
+    if ($uid == $current_admin_id) {
+        $msg = "You cannot delete your own account while logged in.";
+    } else {
+        try {
+            $sql = "DELETE FROM users WHERE user_id = $uid";
+            if (mysqli_query($conn, $sql)) {
+                header("Location: users.php");
+                exit();
+            } else {
+                $msg = "Failed to delete user.";
+            }
+        } catch (mysqli_sql_exception $e) {
+            $msg = "Cannot delete this user because they have related records (such as orders).";
+        }
+    }
+}
+$sql = "SELECT user_id, first_name, last_name, email, address, role
+              FROM users
+              ORDER BY user_id ASC";
+$res_users = mysqli_query($conn, $sql);
+?>
 <!DOCTYPE HTML>
 <html>
     <head>
@@ -26,7 +76,64 @@
         </ul>
         <a href="../logout.php" class="nav-logout">Log out</a>
     </nav>
+    <main class="menu">
+        <h1 class="dashboard-title">Manage Users</h1>
 
+        <?php if (!empty($msg)): ?>
+            <p><?php echo $msg; ?></p>
+        <?php endif; ?>
+
+        <?php if ($res_users && mysqli_num_rows($res_users) > 0): ?>
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Address</th>
+                        <th>Current Role</th>
+                        <th>Change Role</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php while ($u = mysqli_fetch_assoc($res_users)): ?>
+                        <?php $uid = (int)$u["user_id"]; ?>
+                        <tr>
+                            <td>#<?php echo $uid; ?></td>
+                            <td><?php echo $u["first_name"] . " " . $u["last_name"]; ?></td>
+                            <td><?php echo $u["email"]; ?></td>
+                            <td><?php echo $u["address"]; ?></td>
+                            <td><?php echo ucfirst($u["role"]); ?></td>
+                            <td>
+                                <form method="POST" action="users.php" class="inline-form">
+                                    <input type="hidden" name="user_id" value="<?php echo $uid; ?>">
+                                    <select name="role">
+                                        <option value="customer" <?php if ($u["role"] == "customer") echo "selected"; ?>>Customer</option>
+                                        <option value="manager" <?php if ($u["role"] == "manager") echo "selected"; ?>>Manager</option>
+                                        <option value="admin" <?php if ($u["role"] == "admin") echo "selected"; ?>>Admin</option>
+                                    </select>
+                                    <button type="submit" name="update_role">Save</button>
+                                </form>
+                            </td>
+                            <td>
+                                <?php if (isset($_SESSION["user_id"]) && $_SESSION["user_id"] == $uid): ?>
+                                    <span>Current user</span>
+                                <?php else: ?>
+                                    <form method="POST" action="users.php" class="inline-form">
+                                        <input type="hidden" name="user_id" value="<?php echo $uid; ?>">
+                                        <button type="submit" name="delete_user">Delete</button>
+                                    </form>
+                                <?php endif; ?>
+                            </td>
+                        </tr>
+                    <?php endwhile; ?>
+                </tbody>
+            </table>
+        <?php else: ?>
+            <p>No users found.</p>
+        <?php endif; ?>
+    </main>
     <footer class="footer">
         <div class="footer-img">
             <img src="../images/bean_logo_light.png" class="footer-logo">
