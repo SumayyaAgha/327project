@@ -287,3 +287,27 @@ body {
 .status.shipped   { background: #E5DAF0; color: #5A3F7A; }
 .status.delivered { background: #D8EAD3; color: #2F5A2B; }
 .status.rejected  { background: #F2D5D0; color: #8A2F22; }
+.remove-btn {
+    padding: 5px 14px;
+}
+
+.cart-total {
+    margin: 20px 0;
+    text-align: right;
+    font-family: 'Jost', 'Century Gothic', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: #4A2F20;
+}
+
+.cart-actions {
+    display: flex;
+    gap: 20px;
+    max-width: 420px;
+    margin-left: auto;
+}
+
+.cart-empty {
+    font-family: 'Jost', 'Century Gothic', sans-serif;
+    color: #4A2F20;
+}
