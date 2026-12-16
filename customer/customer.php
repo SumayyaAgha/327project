@@ -1,6 +1,30 @@
 <?php
 include "../connect.php";
 include "../session.php";
+
+$sql_coffee = "SELECT p.*, i.location
+               FROM products p
+               LEFT JOIN images i ON p.pid = i.pid
+               WHERE p.category = 'coffee'";
+$res_coffee = mysqli_query($conn, $sql_coffee);
+
+$sql_tea = "SELECT p.*, i.location
+            FROM products p
+            LEFT JOIN images i ON p.pid = i.pid
+            WHERE p.category = 'tea'";
+$res_tea = mysqli_query($conn, $sql_tea);
+
+$sql_non_coffee = "SELECT p.*, i.location
+                   FROM products p
+                   LEFT JOIN images i ON p.pid = i.pid
+                   WHERE p.category = 'non-coffee'";
+$res_non_coffee = mysqli_query($conn, $sql_non_coffee);
+
+$sql_smoothies = "SELECT p.*, i.location
+                  FROM products p
+                  LEFT JOIN images i ON p.pid = i.pid
+                  WHERE p.category = 'smoothies'";
+$res_smoothies = mysqli_query($conn, $sql_smoothies);
 ?>
 <!DOCTYPE HTML>
 <html>
@@ -31,255 +55,86 @@ include "../session.php";
     <main class="menu">
         <h2 class="category-title">Coffee</h2>
         <div class="product-grid">
-            <div class="product-card">
-                <img src="../images/americano.jpeg" alt="Americano">
-                <div class="product-info">
-                    <h3>Americano</h3>
-                    <p class="product-desc">Espresso with hot water, smooth and bold.</p>
-                    <p class="price">$3.50</p>
-                    <form method="POST" action="cart.php">
-                        <input type="hidden" name="product_id" value="1">
-                        <div class="add-row">
-                            <input type="number" name="quantity" value="1" min="1" max="20" class="qty-input">
-                            <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
-                        </div>
-                    </form>
+            <?php while ($row = mysqli_fetch_assoc($res_coffee)): ?>
+                <div class="product-card">
+                    <img src="../images/<?php echo $row["location"]; ?>" alt="<?php echo $row["title"]; ?>">
+                    <div class="product-info">
+                        <h3><?php echo $row["title"]; ?></h3>
+                        <p class="product-desc"><?php echo $row["description"]; ?></p>
+                        <p class="price">$<?php echo $row["price"]; ?></p>
+                        <form method="POST" action="cart.php">
+                            <input type="hidden" name="product_id" value="<?php echo $row["pid"]; ?>">
+                            <div class="add-row">
+                                <input type="number" name="quantity" value="1" min="1" max="20" class="qty-input">
+                                <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
+                            </div>
+                        </form>
+                    </div>
                 </div>
-            </div>
-            <div class="product-card">
-                <img src="../images/latte.jpeg" alt="Latte">
-                <div class="product-info">
-                    <h3>Latte</h3>
-                    <p class="product-desc">Espresso  with steamed milk and light foam.</p>
-                    <p class="price">$4.50</p>
-                    <form method="POST" action="cart.php">
-                        <input type="hidden" name="product_id" value="2">
-                        <div class="add-row">
-                            <input type="number" name="quantity" value="1" min="1" max="20" class="qty-input">
-                            <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-            <div class="product-card">
-                <img src="../images/mocha.jpeg" alt="Iced Mocha">
-                <div class="product-info">
-                    <h3>Iced Mocha</h3>
-                    <p class="product-desc">Espresso, chocolate and cold milk over ice.</p>
-                    <p class="price">$5.00</p>
-                    <form method="POST" action="cart.php">
-                        <input type="hidden" name="product_id" value="3">
-                        <div class="add-row">
-                            <input type="number" name="quantity" value="1" min="1" max="20" class="qty-input">
-                            <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-            <div class="product-card">
-                <img src="../images/frappe.jpeg" alt="Frappe">
-                <div class="product-info">
-                    <h3>Caramel Frappuccino</h3>
-                    <p class="product-desc">Blended iced coffee with a creamy top.</p>
-                    <p class="price">$5.50</p>
-                    <form method="POST" action="cart.php">
-                        <input type="hidden" name="product_id" value="4">
-                        <div class="add-row">
-                            <input type="number" name="quantity" value="1" min="1" max="20" class="qty-input">
-                            <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
+            <?php endwhile; ?>
         </div>
+
         <h2 class="category-title">Tea drinks</h2>
         <div class="product-grid">
-            <div class="product-card">
-                <img src="../images/black.jpeg" alt="Black Tea">
-                <div class="product-info">
-                    <h3>Black Tea</h3>
-                    <p class="product-desc">Classic black tea, strong and served hot.</p>
-                    <p class="price">$3.00</p>
-                    <form method="POST" action="cart.php">
-                        <input type="hidden" name="product_id" value="5">
-                        <div class="add-row">
-                            <input type="number" name="quantity" value="1" min="1" max="20" class="qty-input">
-                            <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
-                        </div>
-                    </form>
+            <?php while ($row = mysqli_fetch_assoc($res_tea)): ?>
+                <div class="product-card">
+                    <img src="../images/<?php echo $row["location"]; ?>" alt="<?php echo $row["title"]; ?>">
+                    <div class="product-info">
+                        <h3><?php echo $row["title"]; ?></h3>
+                        <p class="product-desc"><?php echo $row["description"]; ?></p>
+                        <p class="price">$<?php echo $row["price"]; ?></p>
+                        <form method="POST" action="cart.php">
+                            <input type="hidden" name="product_id" value="<?php echo $row["pid"]; ?>">
+                            <div class="add-row">
+                                <input type="number" name="quantity" value="1" min="1" max="20" class="qty-input">
+                                <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
+                            </div>
+                        </form>
+                    </div>
                 </div>
-            </div>
-            <div class="product-card">
-                <img src="../images/mint.jpeg" alt="Mint Tea">
-                <div class="product-info">
-                    <h3>Mint Tea</h3>
-                    <p class="product-desc">Hot tea with fresh mint leaves, cool and soothing.</p>
-                    <p class="price">$3.50</p>
-                    <form method="POST" action="cart.php">
-                        <input type="hidden" name="product_id" value="6">
-                        <div class="add-row">
-                            <input type="number" name="quantity" value="1" min="1" max="20" class="qty-input">
-                            <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-            <div class="product-card">
-                <img src="../images/hibiscus.jpeg" alt="Hibiscus Tea">
-                <div class="product-info">
-                    <h3>Hibiscus Tea</h3>
-                    <p class="product-desc">Tangy floral tea with a bright ruby color, hot or iced.</p>
-                    <p class="price">$4.00</p>
-                    <form method="POST" action="cart.php">
-                        <input type="hidden" name="product_id" value="7">
-                        <div class="add-row">
-                            <input type="number" name="quantity" value="1" min="1" max="20" class="qty-input">
-                            <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-            <div class="product-card">
-                <img src="../images/iced.jpeg" alt="Iced Tea">
-                <div class="product-info">
-                    <h3>Iced Lemon Tea</h3>
-                    <p class="product-desc">Cold black tea with a splash of lemon over ice.</p>
-                    <p class="price">$4.50</p>
-                    <form method="POST" action="cart.php">
-                        <input type="hidden" name="product_id" value="8">
-                        <div class="add-row">
-                            <input type="number" name="quantity" value="1" min="1" max="20" class="qty-input">
-                            <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
+            <?php endwhile; ?>
         </div>
+
         <h2 class="category-title">Non-coffee</h2>
         <div class="product-grid">
-            <div class="product-card">
-                <img src="../images/matcha.jpeg" alt="Matcha Latte">
-                <div class="product-info">
-                    <h3>Matcha Latte</h3>
-                    <p class="product-desc">Ceremonial matcha whisked with steamed milk.</p>
-                    <p class="price">$6.00</p>
-                    <form method="POST" action="cart.php">
-                        <input type="hidden" name="product_id" value="9">
-                        <div class="add-row">
-                            <input type="number" name="quantity" value="1" min="1" max="20" class="qty-input">
-                            <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
-                        </div>
-                    </form>
+            <?php while ($row = mysqli_fetch_assoc($res_non_coffee)): ?>
+                <div class="product-card">
+                    <img src="../images/<?php echo $row["location"]; ?>" alt="<?php echo $row["title"]; ?>">
+                    <div class="product-info">
+                        <h3><?php echo $row["title"]; ?></h3>
+                        <p class="product-desc"><?php echo $row["description"]; ?></p>
+                        <p class="price">$<?php echo $row["price"]; ?></p>
+                        <form method="POST" action="cart.php">
+                            <input type="hidden" name="product_id" value="<?php echo $row["pid"]; ?>">
+                            <div class="add-row">
+                                <input type="number" name="quantity" value="1" min="1" max="20" class="qty-input">
+                                <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
+                            </div>
+                        </form>
+                    </div>
                 </div>
-            </div>
-            <div class="product-card">
-                <img src="../images/hotChoco.jpeg" alt="Hot Chocolate">
-                <div class="product-info">
-                    <h3>Hot Chocolate</h3>
-                    <p class="product-desc">Rich chocolate with steamed milk.</p>
-                    <p class="price">$4.00</p>
-                    <form method="POST" action="cart.php">
-                        <input type="hidden" name="product_id" value="10">
-                        <div class="add-row">
-                            <input type="number" name="quantity" value="1" min="1" max="20" class="qty-input">
-                            <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-            <div class="product-card">
-                <img src="../images/orange.jpeg" alt="Orange juice">
-                <div class="product-info">
-                    <h3>Orange juice</h3>
-                    <p class="product-desc">Freshly squeezed oranges, with no added sugar.</p>
-                    <p class="price">$2.50</p>
-                    <form method="POST" action="cart.php">
-                        <input type="hidden" name="product_id" value="11">
-                        <div class="add-row">
-                            <input type="number" name="quantity" value="1" min="1" max="20" class="qty-input">
-                            <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-            <div class="product-card">
-                <img src="../images/lemonade.jpeg" alt="Lemonade">
-                <div class="product-info">
-                    <h3>Lemonade</h3>
-                    <p class="product-desc">Fresh squeezed lemons with a touch of sugar, served over ice.</p>
-                    <p class="price">$3.50</p>
-                    <form method="POST" action="cart.php">
-                        <input type="hidden" name="product_id" value="12">
-                        <div class="add-row">
-                            <input type="number" name="quantity" value="1" min="1" max="20" class="qty-input">
-                            <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
+            <?php endwhile; ?>
         </div>
+
         <h2 class="category-title">Smoothies</h2>
         <div class="product-grid">
-            <div class="product-card">
-                <img src="../images/strawberry.jpeg" alt="Strawberry Smoothie">
-                <div class="product-info">
-                    <h3>Strawberry Smoothie</h3>
-                    <p class="product-desc">Fresh strawberries blended with yogurt and ice.</p>
-                    <p class="price">$5.50</p>
-                    <form method="POST" action="cart.php">
-                        <input type="hidden" name="product_id" value="13">
-                        <div class="add-row">
-                            <input type="number" name="quantity" value="1" min="1" max="20" class="qty-input">
-                            <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
-                        </div>
-                    </form>
+            <?php while ($row = mysqli_fetch_assoc($res_smoothies)): ?>
+                <div class="product-card">
+                    <img src="../images/<?php echo $row["location"]; ?>" alt="<?php echo $row["title"]; ?>">
+                    <div class="product-info">
+                        <h3><?php echo $row["title"]; ?></h3>
+                        <p class="product-desc"><?php echo $row["description"]; ?></p>
+                        <p class="price">$<?php echo $row["price"]; ?></p>
+                        <form method="POST" action="cart.php">
+                            <input type="hidden" name="product_id" value="<?php echo $row["pid"]; ?>">
+                            <div class="add-row">
+                                <input type="number" name="quantity" value="1" min="1" max="20" class="qty-input">
+                                <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
+                            </div>
+                        </form>
+                    </div>
                 </div>
-            </div>
-            <div class="product-card">
-                <img src="../images/mango.jpeg" alt="Mango Smoothie">
-                <div class="product-info">
-                    <h3>Mango Smoothie</h3>
-                    <p class="product-desc">Sweet ripe mango blended with a splash of orange.</p>
-                    <p class="price">$6.00</p>
-                    <form method="POST" action="cart.php">
-                        <input type="hidden" name="product_id" value="14">
-                        <div class="add-row">
-                            <input type="number" name="quantity" value="1" min="1" max="20" class="qty-input">
-                            <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-            <div class="product-card">
-                <img src="../images/kiwi.jpeg" alt="Kiwi Smoothie">
-                <div class="product-info">
-                    <h3>Kiwi Smoothie</h3>
-                    <p class="product-desc">Fresh kiwi with a hint of lime, light and refreshing.</p>
-                    <p class="price">$5.00</p>
-                    <form method="POST" action="cart.php">
-                        <input type="hidden" name="product_id" value="15">
-                        <div class="add-row">
-                            <input type="number" name="quantity" value="1" min="1" max="20" class="qty-input">
-                            <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-            <div class="product-card">
-                <img src="../images/blueberry.jpg" alt="Blueberry Smoothie">
-                <div class="product-info">
-                    <h3>Blueberry Smoothie</h3>
-                    <p class="product-desc">Sweet blueberries and banana blended smooth with ice.</p>
-                    <p class="price">$6.50</p>
-                    <form method="POST" action="cart.php">
-                        <input type="hidden" name="product_id" value="16">
-                        <div class="add-row">
-                            <input type="number" name="quantity" value="1" min="1" max="20" class="qty-input">
-                            <button type="submit" name="add_to_cart" class="btn btn-primary add-to-cart">Add to cart</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
+            <?php endwhile; ?>
         </div>
     </main>
 

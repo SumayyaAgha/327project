@@ -14,18 +14,21 @@ $product = array(
     "category" => "",
     "description" => "",
     "price" => "",
-    "image" => ""
+    "location" => ""
 );
 
 if (isset($_POST["product_id"])) {
     $pid = (int)$_POST["product_id"];
-    $res_prod = mysqli_query($conn, "SELECT * FROM products WHERE pid = $pid");
+    $sql_get = "SELECT p.*, i.location
+                FROM products p
+                LEFT JOIN images i ON p.pid = i.pid
+                WHERE p.pid = $pid";
+    $res_prod = mysqli_query($conn, $sql_get);
     if ($res_prod && mysqli_num_rows($res_prod) > 0) {
         $product = mysqli_fetch_assoc($res_prod);
     }
 }
 
-// Save updated product
 if (isset($_POST["update_product"])) {
     $pid = (int)$_POST["product_id"];
     $title = $_POST["product_name"];
@@ -33,20 +36,21 @@ if (isset($_POST["update_product"])) {
     $description = $_POST["description"];
     $price = (float)$_POST["price"];
 
-    $image_name = basename($_FILES["image"]["name"]);
-    if (!empty($image_name) && move_uploaded_file($_FILES["image"]["tmp_name"], "../images/" . $image_name)) {
-        $sql_upd = "UPDATE products
-                    SET title = '$title', category = '$category', description = '$description',
-                        price = $price, image = '$image_name'
-                    WHERE pid = $pid";
-    } else {
-        $sql_upd = "UPDATE products
-                    SET title = '$title', category = '$category', description = '$description',
-                        price = $price
-                    WHERE pid = $pid";
-    }
+    $sql_upd = "UPDATE products
+                SET title = '$title', category = '$category', description = '$description',
+                    price = $price
+                WHERE pid = $pid";
 
     if (mysqli_query($conn, $sql_upd)) {
+        $image_name = basename($_FILES["image"]["name"]);
+        if (!empty($image_name) && move_uploaded_file($_FILES["image"]["tmp_name"], "../images/" . $image_name)) {
+            $check_img = mysqli_query($conn, "SELECT image_id FROM images WHERE pid = $pid");
+            if ($check_img && mysqli_num_rows($check_img) > 0) {
+                mysqli_query($conn, "UPDATE images SET location = '$image_name' WHERE pid = $pid");
+            } else {
+                mysqli_query($conn, "INSERT INTO images (pid, location) VALUES ($pid, '$image_name')");
+            }
+        }
         header("Location: manager.php");
         exit();
     } else {

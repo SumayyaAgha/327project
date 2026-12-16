@@ -1,3 +1,36 @@
+<?php
+include "../connect.php";
+include "../session.php";
+
+if (!isset($_SESSION["role"]) || $_SESSION["role"] != "manager") {
+    header("Location: ../login.php");
+    exit();
+}
+
+$sql_coffee = "SELECT p.*, i.location
+               FROM products p
+               LEFT JOIN images i ON p.pid = i.pid
+               WHERE p.category = 'coffee'";
+$res_coffee = mysqli_query($conn, $sql_coffee);
+
+$sql_tea = "SELECT p.*, i.location
+            FROM products p
+            LEFT JOIN images i ON p.pid = i.pid
+            WHERE p.category = 'tea'";
+$res_tea = mysqli_query($conn, $sql_tea);
+
+$sql_non_coffee = "SELECT p.*, i.location
+                   FROM products p
+                   LEFT JOIN images i ON p.pid = i.pid
+                   WHERE p.category = 'non-coffee'";
+$res_non_coffee = mysqli_query($conn, $sql_non_coffee);
+
+$sql_smoothies = "SELECT p.*, i.location
+                  FROM products p
+                  LEFT JOIN images i ON p.pid = i.pid
+                  WHERE p.category = 'smoothies'";
+$res_smoothies = mysqli_query($conn, $sql_smoothies);
+?>
 <!DOCTYPE HTML>
 <html>
     <head>
@@ -25,269 +58,101 @@
         </ul>
         <a href="../logout.php" class="nav-logout">Log out</a>
     </nav>
-     <main class="menu">
+    <main class="menu">
         <h1 class="dashboard-title">Manager Dashboard</h1>
+
         <div class="category-header">
             <h2 class="category-title">Coffee</h2>
             <a href="add.php" class="btn btn-primary add-product-btn">Add product</a>
         </div>
         <div class="product-grid">
-            <div class="product-card">
-                <img src="../images/americano.jpeg" alt="Americano">
-                <div class="product-info">
-                    <h3>Americano</h3>
-                    <p class="product-desc">Espresso with hot water, smooth and bold.</p>
-                    <p class="price">$3.50</p>
-                    <div class="card-actions">
-                        <form method="POST" action="manager.php">
-                            <input type="hidden" name="product_id" value="1">
-                            <button type="submit" formaction="update.php" name="update" class="btn btn-primary">Update</button>
-                        </form>
-                        <a href="delete.php?id=<?php echo $row["pid"]; ?>" class="btn btn-delete">Delete</a>
-                   </div>
+            <?php while ($row = mysqli_fetch_assoc($res_coffee)): ?>
+                <div class="product-card">
+                    <img src="../images/<?php echo $row["location"]; ?>" alt="<?php echo $row["title"]; ?>">
+                    <div class="product-info">
+                        <h3><?php echo $row["title"]; ?></h3>
+                        <p class="product-desc"><?php echo $row["description"]; ?></p>
+                        <p class="price">$<?php echo $row["price"]; ?></p>
+                        <div class="card-actions">
+                            <form method="POST" action="update.php">
+                                <input type="hidden" name="product_id" value="<?php echo $row["pid"]; ?>">
+                                <button type="submit" name="update" class="btn btn-primary">Update</button>
+                            </form>
+                            <a href="delete.php?id=<?php echo $row["pid"]; ?>" class="btn btn-delete">Delete</a>
+                        </div>
+                    </div>
                 </div>
-            </div>
-            <div class="product-card">
-                <img src="../images/latte.jpeg" alt="Latte">
-                <div class="product-info">
-                    <h3>Latte</h3>
-                    <p class="product-desc">Espresso  with steamed milk and light foam.</p>
-                    <p class="price">$4.50</p>
-                    <div class="card-actions">
-                        <form method="POST" action="manager.php">
-                            <input type="hidden" name="product_id" value="2">
-                            <button type="submit" formaction="update.php" name="update" class="btn btn-primary">Update</button>
-                        </form>
-                        <a href="delete.php?id=<?php echo $row["pid"]; ?>" class="btn btn-delete">Delete</a>
-                   </div>
-                </div>
-            </div>
-            <div class="product-card">
-                <img src="../images/mocha.jpeg" alt="Iced Mocha">
-                <div class="product-info">
-                    <h3>Iced Mocha</h3>
-                    <p class="product-desc">Espresso, chocolate and cold milk over ice.</p>
-                    <p class="price">$5.00</p>
-                    <div class="card-actions">
-                        <form method="POST" action="manager.php">
-                            <input type="hidden" name="product_id" value="3">
-                            <button type="submit" formaction="update.php" name="update" class="btn btn-primary">Update</button>
-                        </form>
-                        <a href="delete.php?id=<?php echo $row["pid"]; ?>" class="btn btn-delete">Delete</a>
-                   </div>
-                </div>
-            </div>
-            <div class="product-card">
-                <img src="../images/frappe.jpeg" alt="Frappe">
-                <div class="product-info">
-                    <h3>Caramel Frappuccino</h3>
-                    <p class="product-desc">Blended iced coffee with a creamy top.</p>
-                    <p class="price">$5.50</p>
-                    <div class="card-actions">
-                        <form method="POST" action="manager.php">
-                            <input type="hidden" name="product_id" value="4">
-                            <button type="submit" formaction="update.php" name="update" class="btn btn-primary">Update</button>
-                        </form>
-                        <a href="delete.php?id=<?php echo $row["pid"]; ?>" class="btn btn-delete">Delete</a>
-                   </div>
-                </div>
-            </div>
+            <?php endwhile; ?>
         </div>
+
         <h2 class="category-title">Tea drinks</h2>
         <div class="product-grid">
-            <div class="product-card">
-                <img src="../images/black.jpeg" alt="Black Tea">
-                <div class="product-info">
-                    <h3>Black Tea</h3>
-                    <p class="product-desc">Classic black tea, strong and served hot.</p>
-                    <p class="price">$3.00</p>
-                    <div class="card-actions">
-                        <form method="POST" action="manager.php">
-                            <input type="hidden" name="product_id" value="5">
-                            <button type="submit" formaction="update.php" name="update" class="btn btn-primary">Update</button>
-                        </form>
-                        <a href="delete.php?id=<?php echo $row["pid"]; ?>" class="btn btn-delete">Delete</a>
-                   </div>
+            <?php while ($row = mysqli_fetch_assoc($res_tea)): ?>
+                <div class="product-card">
+                    <img src="../images/<?php echo $row["location"]; ?>" alt="<?php echo $row["title"]; ?>">
+                    <div class="product-info">
+                        <h3><?php echo $row["title"]; ?></h3>
+                        <p class="product-desc"><?php echo $row["description"]; ?></p>
+                        <p class="price">$<?php echo $row["price"]; ?></p>
+                        <div class="card-actions">
+                            <form method="POST" action="update.php">
+                                <input type="hidden" name="product_id" value="<?php echo $row["pid"]; ?>">
+                                <button type="submit" name="update" class="btn btn-primary">Update</button>
+                            </form>
+                            <a href="delete.php?id=<?php echo $row["pid"]; ?>" class="btn btn-delete">Delete</a>
+                        </div>
+                    </div>
                 </div>
-            </div>
-            <div class="product-card">
-                <img src="../images/mint.jpeg" alt="Mint Tea">
-                <div class="product-info">
-                    <h3>Mint Tea</h3>
-                    <p class="product-desc">Hot tea with fresh mint leaves, cool and soothing.</p>
-                    <p class="price">$3.50</p>
-                    <div class="card-actions">
-                        <form method="POST" action="manager.php">
-                            <input type="hidden" name="product_id" value="6">
-                            <button type="submit" formaction="update.php" name="update" class="btn btn-primary">Update</button>
-                        </form>
-                        <a href="delete.php?id=<?php echo $row["pid"]; ?>" class="btn btn-delete">Delete</a>
-                   </div>
-                </div>
-            </div>
-            <div class="product-card">
-                <img src="../images/hibiscus.jpeg" alt="Hibiscus Tea">
-                <div class="product-info">
-                    <h3>Hibiscus Tea</h3>
-                    <p class="product-desc">Tangy floral tea with a bright ruby color, hot or iced.</p>
-                    <p class="price">$4.00</p>
-                    <div class="card-actions">
-                        <form method="POST" action="manager.php">
-                            <input type="hidden" name="product_id" value="7">
-                            <button type="submit" formaction="update.php" name="update" class="btn btn-primary">Update</button>
-                        </form>
-                        <a href="delete.php?id=<?php echo $row["pid"]; ?>" class="btn btn-delete">Delete</a>
-                   </div>
-                </div>
-            </div>
-            <div class="product-card">
-                <img src="../images/iced.jpeg" alt="Iced Tea">
-                <div class="product-info">
-                    <h3>Iced Lemon Tea</h3>
-                    <p class="product-desc">Cold black tea with a splash of lemon over ice.</p>
-                    <p class="price">$4.50</p>
-                    <div class="card-actions">
-                        <form method="POST" action="manager.php">
-                            <input type="hidden" name="product_id" value="8">
-                            <button type="submit" formaction="update.php" name="update" class="btn btn-primary">Update</button>
-                        </form>
-                        <a href="delete.php?id=<?php echo $row["pid"]; ?>" class="btn btn-delete">Delete</a>
-                   </div>
-                </div>
-            </div>
+            <?php endwhile; ?>
         </div>
+
         <h2 class="category-title">Non-coffee</h2>
         <div class="product-grid">
-            <div class="product-card">
-                <img src="../images/matcha.jpeg" alt="Matcha Latte">
-                <div class="product-info">
-                    <h3>Matcha Latte</h3>
-                    <p class="product-desc">Ceremonial matcha whisked with steamed milk.</p>
-                    <p class="price">$6.00</p>
-                    <div class="card-actions">
-                        <form method="POST" action="manager.php">
-                            <input type="hidden" name="product_id" value="9">
-                            <button type="submit" formaction="update.php" name="update" class="btn btn-primary">Update</button>
-                        </form>
-                        <a href="delete.php?id=<?php echo $row["pid"]; ?>" class="btn btn-delete">Delete</a>
-                   </div>
+            <?php while ($row = mysqli_fetch_assoc($res_non_coffee)): ?>
+                <div class="product-card">
+                    <img src="../images/<?php echo $row["location"]; ?>" alt="<?php echo $row["title"]; ?>">
+                    <div class="product-info">
+                        <h3><?php echo $row["title"]; ?></h3>
+                        <p class="product-desc"><?php echo $row["description"]; ?></p>
+                        <p class="price">$<?php echo $row["price"]; ?></p>
+                        <div class="card-actions">
+                            <form method="POST" action="update.php">
+                                <input type="hidden" name="product_id" value="<?php echo $row["pid"]; ?>">
+                                <button type="submit" name="update" class="btn btn-primary">Update</button>
+                            </form>
+                            <a href="delete.php?id=<?php echo $row["pid"]; ?>" class="btn btn-delete">Delete</a>
+                        </div>
+                    </div>
                 </div>
-            </div>
-            <div class="product-card">
-                <img src="../images/hotChoco.jpeg" alt="Hot Chocolate">
-                <div class="product-info">
-                    <h3>Hot Chocolate</h3>
-                    <p class="product-desc">Rich chocolate with steamed milk.</p>
-                    <p class="price">$4.00</p>
-                    <div class="card-actions">
-                        <form method="POST" action="manager.php">
-                            <input type="hidden" name="product_id" value="10">
-                            <button type="submit" formaction="update.php" name="update" class="btn btn-primary">Update</button>
-                        </form>
-                        <a href="delete.php?id=<?php echo $row["pid"]; ?>" class="btn btn-delete">Delete</a>
-                   </div>
-                </div>
-            </div>
-            <div class="product-card">
-                <img src="../images/orange.jpeg" alt="Orange juice">
-                <div class="product-info">
-                    <h3>Orange juice</h3>
-                    <p class="product-desc">Freshly squeezed oranges, with no added sugar.</p>
-                    <p class="price">$2.50</p>
-                    <div class="card-actions">
-                        <form method="POST" action="manager.php">
-                            <input type="hidden" name="product_id" value="11">
-                            <button type="submit" formaction="update.php" name="update" class="btn btn-primary">Update</button>
-                        </form>
-                        <a href="delete.php?id=<?php echo $row["pid"]; ?>" class="btn btn-delete">Delete</a>
-                   </div>
-                </div>
-            </div>
-            <div class="product-card">
-                <img src="../images/lemonade.jpeg" alt="Lemonade">
-                <div class="product-info">
-                    <h3>Lemonade</h3>
-                    <p class="product-desc">Fresh squeezed lemons with a touch of sugar, served over ice.</p>
-                    <p class="price">$3.50</p>
-                    <div class="card-actions">
-                        <form method="POST" action="manager.php">
-                            <input type="hidden" name="product_id" value="12">
-                            <button type="submit" formaction="update.php" name="update" class="btn btn-primary">Update</button>
-                        </form>
-                        <a href="delete.php?id=<?php echo $row["pid"]; ?>" class="btn btn-delete">Delete</a>
-                   </div>
-                </div>
-            </div>
+            <?php endwhile; ?>
         </div>
+
         <h2 class="category-title">Smoothies</h2>
         <div class="product-grid">
-            <div class="product-card">
-                <img src="../images/strawberry.jpeg" alt="Strawberry Smoothie">
-                <div class="product-info">
-                    <h3>Strawberry Smoothie</h3>
-                    <p class="product-desc">Fresh strawberries blended with yogurt and ice.</p>
-                    <p class="price">$5.50</p>
-                    <div class="card-actions">
-                        <form method="POST" action="manager.php">
-                            <input type="hidden" name="product_id" value="13">
-                            <button type="submit" formaction="update.php" name="update" class="btn btn-primary">Update</button>
-                        </form>
-                        <a href="delete.php?id=<?php echo $row["pid"]; ?>" class="btn btn-delete">Delete</a>
-                   </div>
+            <?php while ($row = mysqli_fetch_assoc($res_smoothies)): ?>
+                <div class="product-card">
+                    <img src="../images/<?php echo $row["location"]; ?>" alt="<?php echo $row["title"]; ?>">
+                    <div class="product-info">
+                        <h3><?php echo $row["title"]; ?></h3>
+                        <p class="product-desc"><?php echo $row["description"]; ?></p>
+                        <p class="price">$<?php echo $row["price"]; ?></p>
+                        <div class="card-actions">
+                            <form method="POST" action="update.php">
+                                <input type="hidden" name="product_id" value="<?php echo $row["pid"]; ?>">
+                                <button type="submit" name="update" class="btn btn-primary">Update</button>
+                            </form>
+                            <a href="delete.php?id=<?php echo $row["pid"]; ?>" class="btn btn-delete">Delete</a>
+                        </div>
+                    </div>
                 </div>
-            </div>
-            <div class="product-card">
-                <img src="../images/mango.jpeg" alt="Mango Smoothie">
-                <div class="product-info">
-                    <h3>Mango Smoothie</h3>
-                    <p class="product-desc">Sweet ripe mango blended with a splash of orange.</p>
-                    <p class="price">$6.00</p>
-                    <div class="card-actions">
-                        <form method="POST" action="manager.php">
-                            <input type="hidden" name="product_id" value="14">
-                            <button type="submit" formaction="update.php" name="update" class="btn btn-primary">Update</button>
-                        </form>
-                        <a href="delete.php?id=<?php echo $row["pid"]; ?>" class="btn btn-delete">Delete</a>
-                   </div>
-                </div>
-            </div>
-            <div class="product-card">
-                <img src="../images/kiwi.jpeg" alt="Kiwi Smoothie">
-                <div class="product-info">
-                    <h3>Kiwi Smoothie</h3>
-                    <p class="product-desc">Fresh kiwi with a hint of lime, light and refreshing.</p>
-                    <p class="price">$5.00</p>
-                    <div class="card-actions">
-                        <form method="POST" action="manager.php">
-                            <input type="hidden" name="product_id" value="15">
-                            <button type="submit" formaction="update.php" name="update" class="btn btn-primary">Update</button>
-                        </form>
-                        <a href="delete.php?id=<?php echo $row["pid"]; ?>" class="btn btn-delete">Delete</a>
-                   </div>
-                </div>
-            </div>
-            <div class="product-card">
-                <img src="../images/blueberry.jpg" alt="Blueberry Smoothie">
-                <div class="product-info">
-                    <h3>Blueberry Smoothie</h3>
-                    <p class="product-desc">Sweet blueberries and banana blended smooth with ice.</p>
-                    <p class="price">$6.50</p>
-                    <div class="card-actions">
-                        <form method="POST" action="manager.php">
-                            <input type="hidden" name="product_id" value="16">
-                            <button type="submit" formaction="update.php" name="update" class="btn btn-primary">Update</button>
-                        </form>
-                        <a href="delete.php?id=<?php echo $row["pid"]; ?>" class="btn btn-delete">Delete</a>
-                   </div>
-                </div>
-            </div>
+            <?php endwhile; ?>
         </div>
     </main>
     <footer class="footer">
         <div class="footer-img">
             <img src="../images/bean_logo_light.png" class="footer-logo">
             <span>Bean Theory</span>
-            <p>Coffee &amp; Science</p>
+            <p>Coffee & Science</p>
         </div>
         <div class="footer-links">
             <h3>Links</h3>
@@ -310,7 +175,7 @@
         </div>
     </footer>
     <div class="footer-bottom">
-            <p>&copy; 2026 Bean Theory. All rights reserved.</p>
+            <p>© 2026 Bean Theory. All rights reserved.</p>
     </div>
 </body>
 </html>

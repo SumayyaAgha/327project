@@ -19,11 +19,17 @@ if (isset($_POST["add_product"])) {
     $target_path = "../images/" . $image_name;
 
     if (!empty($image_name) && move_uploaded_file($_FILES["image"]["tmp_name"], $target_path)) {
-        $sql = "INSERT INTO products (title, category, description, price, image)
-                VALUES ('$title', '$category', '$description', $price, '$image_name')";
-        if (mysqli_query($conn, $sql)) {
-            header("Location: manager.php");
-            exit();
+        $sql_prod = "INSERT INTO products (title, category, description, price)
+                     VALUES ('$title', '$category', '$description', $price)";
+        if (mysqli_query($conn, $sql_prod)) {
+            $new_pid = mysqli_insert_id($conn);
+            $sql_img = "INSERT INTO images (pid, location) VALUES ($new_pid, '$image_name')";
+            if (mysqli_query($conn, $sql_img)) {
+                header("Location: manager.php");
+                exit();
+            } else {
+                $msg = "Product added, but failed to save image record.";
+            }
         } else {
             $msg = "Failed to add product to database.";
         }
@@ -65,7 +71,7 @@ if (isset($_POST["add_product"])) {
             <label for="">Product name</label>
             <input type="text" name="product_name" required>
             <label for="">Category</label>
-            <select id="category" id="category" required>
+            <select id="category" id="category" name ="category" required>
                 <option value="">Choose a category</option>
                 <option value="coffee">Coffee</option>
                 <option value="tea">Tea drinks</option>
