@@ -51,3 +51,32 @@
     position: relative;
     height: 280px;
 }
+.bar-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+.bar-label {
+    width: 120px;
+    font-size: 0.9rem;
+    color: #4A2F20;
+}
+.bar-track {
+    flex: 1;
+    height: 18px;
+    background: #EFE4D6;
+    border-radius: 6px;
+    overflow: hidden;
+}
+.bar-fill {
+    height: 100%;
+    background: #C8773A;
+    border-radius: 6px;
+}
+.bar-value {
+    min-width: 70px;
+    text-align: right;
+    font-weight: 500;
+    color: #4A2F20;
+}

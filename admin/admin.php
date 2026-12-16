@@ -1,3 +1,66 @@
+<?php
+include "../connect.php";
+include "../session.php";
+if (!isset($_SESSION["role"]) || $_SESSION["role"] != "admin") {
+    header("Location: ../login.php");
+    exit();
+}
+$res_products = mysqli_query($conn, "SELECT COUNT(*) AS total FROM products");
+$row_products = mysqli_fetch_assoc($res_products);
+$total_products = $row_products["total"];
+$res_orders = mysqli_query($conn, "SELECT COUNT(*) AS total FROM orders");
+$total_orders = mysqli_fetch_assoc($res_orders)["total"];
+$res_profit = mysqli_query($conn, "SELECT COALESCE(SUM(total_price), 0) AS profit FROM orders WHERE status != 'rejected'");
+$total_profit = mysqli_fetch_assoc($res_profit)["profit"];
+$res_customers = mysqli_query($conn, "SELECT COUNT(*) AS total FROM users WHERE role = 'customer'");
+$total_customers = mysqli_fetch_assoc($res_customers)["total"];
+$months = array();
+$sql_months = "SELECT DATE_FORMAT(order_date, '%b %Y') AS label, COALESCE(SUM(total_price), 0) AS amount
+               FROM orders
+               WHERE status != 'rejected'
+               GROUP BY DATE_FORMAT(order_date, '%Y-%m'), label
+               ORDER BY DATE_FORMAT(order_date, '%Y-%m') ASC
+               LIMIT 6";
+$res_months = mysqli_query($conn, $sql_months);
+$max_month_profit = 0;
+if ($res_months && mysqli_num_rows($res_months) > 0) {
+    while ($row = mysqli_fetch_assoc($res_months)) {
+        $months[] = $row;
+        if ((float)$row["amount"] > $max_month_profit) {
+            $max_month_profit = (float)$row["amount"];
+        }
+    }
+}
+$statuses = array("pending", "accepted", "rejected", "shipped", "delivered");
+$status_rows = array();
+$max_status_count = 0;
+foreach ($statuses as $st) {
+    $res_st = mysqli_query($conn, "SELECT COUNT(*) AS cnt FROM orders WHERE status = '$st'");
+    $cnt = (int)mysqli_fetch_assoc($res_st)["cnt"];
+    $status_rows[] = array("status" => $st, "cnt" => $cnt);
+    if ($cnt > $max_status_count) {
+        $max_status_count = $cnt;
+    }
+}
+$best_products = array();
+$sql_best = "SELECT p.title, COALESCE(SUM(ol.quantity), 0) AS units_sold
+             FROM products p
+             LEFT JOIN order_line ol ON p.pid = ol.pid
+             LEFT JOIN orders o ON ol.oid = o.oid AND o.status != 'rejected'
+             GROUP BY p.pid, p.title
+             ORDER BY units_sold DESC
+             LIMIT 5";
+$res_best = mysqli_query($conn, $sql_best);
+$max_units = 0;
+if ($res_best && mysqli_num_rows($res_best) > 0) {
+    while ($row = mysqli_fetch_assoc($res_best)) {
+        $best_products[] = $row;
+        if ((int)$row["units_sold"] > $max_units) {
+            $max_units = (int)$row["units_sold"];
+        }
+    }
+}
+?>
 <!DOCTYPE HTML>
 <html>
     <head>
@@ -32,36 +95,78 @@
         <div class="stats-grid">
             <div class="stat-card">
                 <p class="stat-label">Total products</p>
-                <p class="stat-value">16</p>
+                <p class="stat-value"><?php echo $total_products; ?></p>
             </div>
             <div class="stat-card">
                 <p class="stat-label">Number of orders</p>
-                <p class="stat-value">128</p>
+                <p class="stat-value"><?php echo $total_orders; ?></p>
             </div>
             <div class="stat-card">
                 <p class="stat-label">Total profit</p>
-                <p class="stat-value">$1,840</p>
+                <p class="stat-value">$<?php echo number_format((float)$total_profit, 2); ?></p>
             </div>
             <div class="stat-card">
                 <p class="stat-label">Customers</p>
-                <p class="stat-value">42</p>
+                <p class="stat-value"><?php echo $total_customers; ?></p>
             </div>
         </div>
-        <div class="charts-grid">
-            <div class="chart-card">
-                <h3>Profit per month</h3>
-                <div class="chart-box"><canvas id="profitChart"></canvas></div>
+    <div class="charts-grid">
+    <div class="chart-card">
+        <h3>Profit per month</h3>
+        <?php if (count($months) > 0): ?>
+            <?php foreach ($months as $m): ?>
+                <?php
+                    $val = (float)$m["amount"];
+                    $pct = ($max_month_profit > 0) ? ($val / $max_month_profit) * 100 : 0;
+                ?>
+                <div class="bar-row">
+                    <span class="bar-label"><?php echo $m["label"]; ?></span>
+                    <div class="bar-track">
+                        <div class="bar-fill" style="width: <?php echo $pct; ?>%;"></div>
+                    </div>
+                    <span class="bar-value">$<?php echo number_format($val, 2); ?></span>
+                </div>
+            <?php endforeach; ?>
+        <?php else: ?>
+            <p>No order data yet.</p>
+        <?php endif; ?>
+    </div>
+
+    <div class="chart-card">
+        <h3>Orders by status</h3>
+        <?php foreach ($status_rows as $s): ?>
+            <?php
+                $cnt = $s["cnt"];
+                $pct = ($max_status_count > 0) ? ($cnt / $max_status_count) * 100 : 0;
+            ?>
+            <div class="bar-row">
+                <span class="bar-label"><?php echo ucfirst($s["status"]); ?></span>
+                <div class="bar-track">
+                    <div class="bar-fill" style="width: <?php echo $pct; ?>%;"></div>
+                </div>
+                <span class="bar-value"><?php echo $cnt; ?></span>
             </div>
-            <div class="chart-card">
-                <h3>Orders by status</h3>
-                <div class="chart-box"><canvas id="statusChart"></canvas></div>
+        <?php endforeach; ?>
+    </div>
+
+    <div class="chart-card full">
+        <h3>Best-selling products</h3>
+        <?php foreach ($best_products as $bp): ?>
+            <?php
+                $units = $bp["units_sold"];
+                $pct = ($max_units > 0) ? ($units / $max_units) * 100 : 0;
+            ?>
+            <div class="bar-row">
+                <span class="bar-label"><?php echo $bp["title"]; ?></span>
+                <div class="bar-track">
+                    <div class="bar-fill" style="width: <?php echo $pct; ?>%;"></div>
+                </div>
+                <span class="bar-value"><?php echo $units; ?></span>
             </div>
-            <div class="chart-card full">
-                <h3>Best-selling products</h3>
-                <div class="chart-box"><canvas id="bestChart"></canvas></div>
-            </div>
-        </div>
-    </main>
+        <?php endforeach; ?>
+    </div>
+</div>
+        </main>
     <footer class="footer">
         <div class="footer-img">
             <img src="../images/bean_logo_light.png" class="footer-logo">
@@ -92,53 +197,6 @@
     <div class="footer-bottom">
             <p>&copy; 2026 Bean Theory. All rights reserved.</p>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.js"></script>
-<script>
-    new Chart(document.getElementById('profitChart'), {
-        type: 'line',
-        data: {
-            labels: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-            datasets: [{
-                label: 'Profit ($)',
-                data: [210, 280, 340, 300, 410, 300],
-                borderColor: '#C8773A',
-                backgroundColor: 'rgba(200, 119, 58, 0.15)',
-                fill: true,
-                tension: 0.3
-            }]
-        },
-        options: { responsive: true, maintainAspectRatio: false }
-    });
-
-    new Chart(document.getElementById('statusChart'), {
-        type: 'doughnut',
-        data: {
-            labels: ['Pending', 'Accepted', 'Shipped', 'Delivered'],
-            datasets: [{
-                data: [12, 18, 9, 89],
-                backgroundColor: ['#D9A441', '#5B86B0', '#8A6BB0', '#5E9A55']
-            }]
-        },
-        options: { responsive: true, maintainAspectRatio: false }
-    });
-
-    new Chart(document.getElementById('bestChart'), {
-        type: 'bar',
-        data: {
-            labels: ['Latte', 'Americano', 'Iced Mocha', 'Matcha Latte', 'Mango Smoothie'],
-            datasets: [{
-                label: 'Units sold',
-                data: [64, 52, 47, 39, 31],
-                backgroundColor: '#C8773A'
-            }]
-        },
-        options: {
-            indexAxis: 'y',
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: { legend: { display: false } }
-        }
-    });
-</script>
+    
 </body>
 </html>
